@@ -32,6 +32,7 @@ Todas las personas son ficticias, generadas con IA. Si se usan en anuncios, már
 | tiktok-grateful-en.mp4 | EN | 22 s | Thanksgiving: «This year… I'm grateful for things that haven't happened yet.» Gracias por su estudio, Kyoto, la casa junto al mar y «us»; «I watch them every night… like they're already mine». Voz Alice |
 | tiktok-3words-en.mp4 | EN | 24 s | «Describe your dream life in 3 words. I'll go first.» Stage / Keys / Sunset → móvil con la frase → «Your turn. Drop your 3 words below… then go see yours.» Pide comentarios. Voz Matilda |
 | tiktok-story-en.mp4 | EN | 39 s | Storytelling de qué hace la app: «I used to fall asleep scrolling other people's lives» → selfie + deseos → escenas de ella → ritual (respira, mira, dilo en voz alta) → «Now I fall asleep watching my life… not someone else's». Voz Sarah |
+| tiktok-ugc-ai-en.mp4 | EN | 25 s | Estilo UGC con presentadora IA (MAGI-2 en Higgsfield + labios ajustados con Sync Lipsync 3 a la voz de Alice): «Stop saying "one day"…», cómo funciona, cierre a cámara. Sin testimonio; etiqueta «AI-generated» fija |
 
 Están en `docs/`, que no entra en la imagen de Docker: no se publican en la web.
 | tiktok-place-halong-en.mp4 | EN | 24 s | «POV: you upload a photo of the place you dream about». Foto de Ha Long → móvil (selfie → sueño) → ella en un junco en Ha Long. Voz Matilda. Función «foto del lugar» |

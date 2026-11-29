@@ -213,7 +213,7 @@ else:
 # 4. Textos encima (PNG con -loop 1; un PNG suelto sin loop dura un fotograma).
 overlays = []
 if STYLE == "tiktok" and spec.get("hook"):
-    bold_caption(spec["hook"]["text"], f"{T}/hook.png", size=70, yc=0.30, top=spec["hook"].get("top"))
+    bold_caption(spec["hook"]["text"], f"{T}/hook.png", size=70, yc=float(spec["hook"].get("yc", 0.30)), top=spec["hook"].get("top"))
     # El gancho dura lo que su voz (la primera): ningún texto en pantalla sin narración.
     v0 = spec["voice"][0]
     overlays.append((f"{T}/hook.png", 0.0, v0["at"] + dur(v0["file"]) + 0.05))
