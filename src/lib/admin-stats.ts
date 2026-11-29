@@ -13,7 +13,7 @@ const DAY = 24 * 3600_000;
 export interface AppStats {
   users: { total: number; new7: number; new30: number; active7: number };
   /** Las últimas cuentas registradas (con email), la más nueva primero. */
-  latest: { email: string; createdAt: number; scenes: number; videos: number; purchases: number; photos: number }[];
+  latest: { email: string; id: string; createdAt: number; scenes: number; videos: number; purchases: number; photos: number }[];
   videos: { total: number; last30: number; ready: number; failed: number; inProgress: number };
   manifestations: { total: number; last30: number };
   /** Coste estimado de IA (fal, voz, guion) de lo creado en 30 días, en dólares. */
@@ -66,6 +66,7 @@ export async function appStats(): Promise<AppStats> {
     .slice(0, 5)
     .map((u) => ({
       email: u.email!,
+      id: u.id,
       createdAt: u.createdAt,
       scenes: scenesBy.get(u.id) ?? 0,
       videos: videosBy.get(u.id) ?? 0,

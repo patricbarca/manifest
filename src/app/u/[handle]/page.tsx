@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isAdminUser } from "@/lib/admin";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { CircleRequestButton } from "@/components/CircleRequestButton";
 import { Highlights } from "@/components/Highlights";
@@ -66,6 +67,8 @@ export default async function UserPage({ params }: { params: Promise<{ handle: s
     social.listCircle(profile.userId),
   ]);
   const stats = statsFrom(views, localDay("UTC"));
+  // Administradores (no el dueño): además ven todas sus escenas, publicadas o no.
+  const adminView = !owner && (await isAdminUser(viewerId));
   // Siempre la vista de visitante: un highlight por cada manifestación que activó.
   const posts = manifestPosts(mine);
 
@@ -98,6 +101,34 @@ export default async function UserPage({ params }: { params: Promise<{ handle: s
         <Highlights groups={posts} aura={profile.highlightAura} closeLabel={t.aura.close} aiLabel={t.aiLabel} />
       ) : (
         <p className="t-sub py-8 text-center text-[var(--color-label-2)]">{t.aura.noPosts}</p>
+      )}
+      {adminView && (
+        <section className="space-y-3 rounded-[var(--radius-lg)] border border-amber-300/30 p-4">
+          <p className="t-sub font-medium text-amber-200">Solo administradores · todas sus escenas ({mine.length})</p>
+          <p className="t-caption text-[var(--color-label-3)]">
+            Perfil {profile.visibility}. Úsalo solo para soporte y calidad; no lo compartas.
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {[...mine]
+              .sort((a, b) => b.createdAt - a.createdAt)
+              .map((m) => (
+                <div key={m.id} className="space-y-1">
+                  {m.status === "ready" && (m.playUrl || m.clipUrl) ? (
+                    // eslint-disable-next-line jsx-a11y/media-has-caption
+                    <video src={m.playUrl ?? m.clipUrl} controls playsInline preload="metadata" className="aspect-[9/16] w-full rounded-[var(--radius-md)] bg-black object-cover" />
+                  ) : (
+                    <div className="grid aspect-[9/16] w-full place-items-center rounded-[var(--radius-md)] bg-white/5 t-caption text-[var(--color-label-3)]">{m.status}</div>
+                  )}
+                  <p className="t-caption line-clamp-2">{m.title || m.desire}</p>
+                  <p className="t-caption text-[var(--color-label-3)]">
+                    {new Date(m.createdAt).toLocaleDateString("es", { day: "numeric", month: "short" })}
+                    {m.free ? " · gratis" : ""}
+                    {m.onProfile ? " · publicada" : ""}
+                  </p>
+                </div>
+              ))}
+          </div>
+        </section>
       )}
     </div>
   );

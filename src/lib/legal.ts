@@ -6,7 +6,7 @@ import type { Locale } from "./i18n/locale";
  * Borrador: debe revisarlo un abogado antes de cobrar.
  */
 
-export const LEGAL_UPDATED = "2026-11-12";
+export const LEGAL_UPDATED = "2026-11-29";
 
 
 const UPLOAD_DAYS = Number(process.env.UPLOAD_TTL_DAYS ?? 30);
@@ -63,6 +63,7 @@ export function legalDoc(doc: LegalDoc, locale: Locale): { title: string; update
             { h: "Con quién se comparten", id: "providers", p: [
               "Con los proveedores técnicos imprescindibles para generar el vídeo: fal.ai (que ejecuta los modelos de imagen, animación, voz y texto, entre ellos OpenAI, Google, MiniMax, Kuaishou (Kling), ElevenLabs y Anthropic, algunos a través de OpenRouter), Railway (alojamiento de la web y los ficheros), Supabase (base de datos e inicio de sesión), Resend (envío de emails), Cloudflare (estadística de visitas y reenvío de correo) y Stripe (pagos). Si aceptas las cookies de publicidad, también Google y TikTok reciben que has visitado la web o comprado (nunca tus fotos, deseos ni vídeos). Cada uno trata los datos según sus propias políticas y puede conservar copias temporales. Las fotos que subes (también la de perfil) y los textos que escribes pasan además un filtro automático de contenido de fal.ai para impedir contenido sexual, de odio o violento.",
               "Dónde: tus datos se guardan y procesan principalmente en Estados Unidos (servidor, ficheros, fal.ai, OpenAI, Google, Anthropic, ElevenLabs, Resend y Stripe). La base de datos de cuentas está en Australia y la animación de calidad Elevated (Kling) se procesa en Singapur. Algunos proveedores pueden acceder a los datos desde otros países para soporte o moderación de contenido.",
+              "Nuestro equipo: un número reducido de administradores puede ver tu perfil y las escenas generadas (aunque sean privadas) solo para darte soporte, revisar la calidad y la seguridad del servicio. No ven las fotos que subes ni comparten tu contenido.",
             ] },
             { h: "Cuánto tiempo", p: [
               "Las fotos de otras personas se borran en cuanto tu vídeo está listo.",
@@ -97,6 +98,7 @@ export function legalDoc(doc: LegalDoc, locale: Locale): { title: string; update
             { h: "Who we share it with", id: "providers", p: [
               "With the technical providers needed to generate the video: fal.ai (which runs the image, animation, voice and text models, including OpenAI, Google, MiniMax, Kuaishou (Kling), ElevenLabs and Anthropic, some via OpenRouter), Railway (hosting for the site and files), Supabase (database and sign-in), Resend (sending emails), Cloudflare (visit statistics and email forwarding) and Stripe (payments). If you accept advertising cookies, Google and TikTok also learn that you visited the site or made a purchase (never your photos, desires or videos). Each processes data under its own policies and may keep temporary copies. The photos you upload (including your profile photo) and the text you write also go through an automated content filter at fal.ai to prevent sexual, hateful or violent content.",
               "Where: your data is stored and processed mainly in the United States (server, files, fal.ai, OpenAI, Google, Anthropic, ElevenLabs, Resend and Stripe). The account database is in Australia, and Elevated-quality animation (Kling) is processed in Singapore. Some providers may access data from other countries for support or content moderation.",
+              "Our team: a small number of administrators can see your profile and your generated scenes (even if private) only to support you and to check the quality and safety of the service. They don't see the photos you upload and don't share your content.",
             ] },
             { h: "How long", p: [
               "Other people's photos are deleted as soon as your video is ready.",
