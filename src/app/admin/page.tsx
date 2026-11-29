@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { me } from "@/lib/social/me";
 import { isAdmin } from "@/lib/admin";
+import { social } from "@/lib/social/store";
 import { appStats, checkoutStats, funnelStats, stripeStats, webStats } from "@/lib/admin-stats";
 import { DayChart, Section, Tile, TopList, n } from "@/components/AdminCharts";
 import { formatUsd } from "@/lib/pricing";
@@ -30,6 +31,8 @@ export default async function AdminPage() {
   if (!isAdmin(who.user.email)) notFound();
 
   const [web, app, money, setup, pay, steps] = await Promise.all([webStats(), appStats(), stripeStats(), stripeSetupChecks(), checkoutStats(), funnelStats()]);
+  // Para enlazar cada cuenta con su perfil (los administradores ven también los privados).
+  const handles = new Map((await social.getProfiles(app.latest.map((u) => u.id))).map((p) => [p.userId, p.handle]));
   const conversion = web.visits30 ? ((money.payers30 / web.visits30) * 100).toFixed(1) : "–";
 
   return (
@@ -80,7 +83,12 @@ export default async function AdminPage() {
             <ul className="divide-y divide-[var(--color-hairline)] border-y border-[var(--color-hairline)]">
               {app.latest.map((u) => (
                 <li key={u.email} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
-                  <span className="t-sub min-w-0 break-all">{u.email}</span>
+                  <span className="t-sub min-w-0 break-all">
+                    {u.email}
+                    {handles.get(u.id) && (
+                      <Link href={`/u/${handles.get(u.id)}`} className="ml-2 text-[var(--color-label-2)] underline">@{handles.get(u.id)}</Link>
+                    )}
+                  </span>
                   <span className="t-caption text-[var(--color-label-2)] tabular-nums">
                     {new Date(u.createdAt).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Brisbane" })} · {u.photos} fotos · {u.scenes} escenas · {u.videos} vídeos · {u.purchases} compras
                   </span>

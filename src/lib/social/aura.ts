@@ -1,6 +1,7 @@
 import type { Locale } from "../i18n/locale";
 import type { AuraView, Profile } from "./types";
 import { social } from "./store";
+import { isAdminUser } from "../admin";
 
 /** Aura por ver un vídeo completo, una vez al día por vídeo. */
 export const AURA_PER_VIEW = 10;
@@ -139,7 +140,8 @@ export async function canSee(profile: Profile, viewerId: string | undefined): Pr
   if (profile.visibility === "public") return true;
   if (profile.visibility === "circle" && viewerId) {
     const link = await social.getLink(profile.userId, viewerId);
-    return link?.status === "accepted";
+    if (link?.status === "accepted") return true;
   }
-  return false;
+  // Administradores (ADMIN_EMAILS): ven todos los perfiles, para soporte y calidad.
+  return isAdminUser(viewerId);
 }

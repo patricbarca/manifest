@@ -6,6 +6,7 @@ import { currentUser } from "@/lib/db/session";
 import { db } from "@/lib/db/store";
 import { contentTypeFor, resolveMediaPath } from "@/lib/paths";
 import { getObjectStream, objectStorageEnabled } from "@/lib/object-storage";
+import { isAdminUser } from "@/lib/admin";
 import { social } from "@/lib/social/store";
 import { canSee } from "@/lib/social/aura";
 import { isHighlightFile } from "@/lib/highlights";
@@ -69,7 +70,8 @@ export async function GET(
       !!m.highlight &&
       (m.highlight.videoUrl.endsWith(`/${parts[1]}`) || m.highlight.posterUrl.endsWith(`/${parts[1]}`)) &&
       (await social.getProfile(m.ownerId).then((pr) => (pr ? canSee(pr, user.id) : false)));
-    if (!m || (m.ownerId !== user.id && !shared)) {
+    // Administradores: todas las escenas (soporte y calidad). Los selfies (uploads) siguen siendo solo del dueño.
+    if (!m || (m.ownerId !== user.id && !shared && !(await isAdminUser(user.id)))) {
       return NextResponse.json({ error: "No es tuyo" }, { status: 403 });
     }
   } else {
